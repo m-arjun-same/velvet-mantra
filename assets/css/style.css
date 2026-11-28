@@ -192,7 +192,8 @@ em{font-family:var(--font-italic);font-style:italic;font-weight:500}
   .header-nav{display:none}
   .burger{display:block;margin-left:auto}
   .hero{flex-direction:column;justify-content:flex-end;align-items:stretch}
-  .hero-content{padding-bottom:1.8rem}
+  .hero-content{flex:none;padding-bottom:1.8rem}
+  .hero-sub,.hero-card-label,.hero-card-title,.hero-book{font-family:var(--font-default);font-style:normal}
   .hero-title{font-size:max(30px,3.4rem);line-height:1.06}
   .hero-sub{margin-top:1.2rem;font-size:1.4rem}
   .hero-side{width:auto;margin:0 var(--spacer) 2.2rem;gap:1rem}
