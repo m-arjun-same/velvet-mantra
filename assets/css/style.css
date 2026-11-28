@@ -223,7 +223,7 @@ body.theme-blue{background:var(--dark-blue)}
 .preloader{transition:transform .9s cubic-bezier(.28,.11,.32,1)}
 .preloader.done{transform:translateY(-100%);opacity:1;visibility:visible}
 .line-mask{display:block;overflow:hidden}
-.line-inner{display:block;transform:translateY(120%)}
+.line-inner{display:block;will-change:transform}
 [data-animation=image-scale]{overflow:hidden}
 [data-animation=image-scale] img{transition:scale .6s cubic-bezier(.28,.11,.32,1)}
 @media (hover:hover) and (pointer:fine){[data-animation=image-scale]:hover img{scale:1.05}}
@@ -235,3 +235,6 @@ body.theme-blue{background:var(--dark-blue)}
 .menu{transform:translateY(-100%);transition:transform .8s cubic-bezier(.28,.11,.32,1),opacity .8s,visibility .8s}
 .menu.open{transform:translateY(0)}
 .no-anim .line-inner{transform:none}
+.services-photo{overflow:hidden}
+.services-photo img{scale:1.18}
+.cta-bg{scale:1.15}

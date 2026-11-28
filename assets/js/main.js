@@ -189,8 +189,30 @@
     scale: 0.4, opacity: 0, duration: 0.8, stagger: 0.15, ease: myEase,
     scrollTrigger: { trigger: ".manifesto", start: "top 60%" }
   });
+  (function () {
+    var mt = document.querySelector(".manifesto-text");
+    if (!mt) return;
+    var walk = document.createTreeWalker(mt, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+        var sp = document.createElement("span"); sp.className = "mword"; sp.textContent = part;
+        frag.appendChild(sp);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    gsap.fromTo(".mword", { opacity: 0.15 }, {
+      opacity: 1, stagger: 0.06, ease: "none",
+      scrollTrigger: { trigger: ".manifesto", start: "top 75%", end: "bottom 65%", scrub: true }
+    });
+  })();
+
   /* Photos: gentle scale-settle on enter */
-  gsap.utils.toArray(".services-photo, .journal-row, .ritual-card").forEach(function (el) {
+  gsap.utils.toArray(".ritual-card").forEach(function (el) {
     gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: myEase, scrollTrigger: { trigger: el, start: "top 90%" } });
   });
 
@@ -209,9 +231,18 @@
     var target = parseInt(el.dataset.count, 10), obj = { v: 0 };
     gsap.to(obj, {
       v: target, duration: 1.6, ease: "power2.out",
-      scrollTrigger: { trigger: el, start: "top 85%" },
+      scrollTrigger: { trigger: el, start: "top 92%" },
       onUpdate: function () { el.textContent = Math.round(obj.v); }
     });
+  });
+
+  gsap.fromTo(".services-photo img", { yPercent: -8 }, {
+    yPercent: 8, ease: "none",
+    scrollTrigger: { trigger: ".services", start: "top bottom", end: "bottom top", scrub: true }
+  });
+  gsap.fromTo(".cta-bg", { yPercent: -8 }, {
+    yPercent: 8, ease: "none",
+    scrollTrigger: { trigger: ".cta", start: "top bottom", end: "bottom top", scrub: true }
   });
 
   /* About full-bleed photo parallax */
@@ -254,4 +285,11 @@
   }
 
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+  setTimeout(function () {
+    document.querySelectorAll(".line-inner").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.2 && r.bottom > -100) gsap.to(el, { yPercent: 0, duration: 0.6, ease: myEase });
+    });
+    ScrollTrigger.refresh();
+  }, 2600);
 })();
