@@ -1,8 +1,6 @@
 /* Velvet + Mantra — Lenis + GSAP/ScrollTrigger + Swiper, Stellar motion values */
 (function () {
-  var EASE = "expo.out"; // reference custom ease family; CSS transitions use cubic-bezier(.28,.11,.32,1)
-
-  /* Loader failsafe: exit after 1.6s even if anything below fails */
+  /* Loader failsafe */
   function exitLoader() {
     var p = document.getElementById("preloader");
     if (p) p.classList.add("done");
@@ -17,11 +15,81 @@
   document.getElementById("menuClose").addEventListener("click", function () { menu.classList.remove("open"); });
   menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { menu.classList.remove("open"); }); });
 
+  /* Hero card slider — auto-rotates (reference card-slider) */
+  var heroCards = [
+    { label: "First visit", title: "10% off your first appointment", img: "assets/img/purple.jpg" },
+    { label: "The ritual", title: "The way we work defines every set", img: "assets/img/mani-5.jpg" },
+    { label: "Extensions & art", title: "Bespoke nails, shaped around you", img: "assets/img/mani-3.jpg" }
+  ];
+  var hc = 0, hcEls = {
+    label: document.getElementById("heroCardLabel"),
+    title: document.getElementById("heroCardTitle"),
+    img: document.getElementById("heroCardImg")
+  };
+  setInterval(function () {
+    hc = (hc + 1) % heroCards.length;
+    var c = heroCards[hc];
+    if (window.gsap) {
+      gsap.to("#heroCard", {
+        opacity: 0, y: 8, duration: 0.35, ease: "power2.in", onComplete: function () {
+          hcEls.label.textContent = c.label; hcEls.title.textContent = c.title; hcEls.img.src = c.img;
+          gsap.to("#heroCard", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" });
+        }
+      });
+    } else { hcEls.label.textContent = c.label; hcEls.title.textContent = c.title; hcEls.img.src = c.img; }
+  }, 4200);
+
+  /* Services list — hover/click swaps the large photo (reference neighbourhoods) */
+  var servicePhoto = document.getElementById("servicePhoto");
+  document.querySelectorAll(".service-row").forEach(function (row) {
+    function activate() {
+      document.querySelectorAll(".service-row").forEach(function (r) { r.classList.remove("active"); });
+      row.classList.add("active");
+      if (servicePhoto.getAttribute("src") !== row.dataset.img) {
+        if (window.gsap) {
+          gsap.to(servicePhoto, {
+            opacity: 0.25, duration: 0.25, onComplete: function () {
+              servicePhoto.src = row.dataset.img;
+              gsap.to(servicePhoto, { opacity: 1, duration: 0.5 });
+            }
+          });
+        } else servicePhoto.src = row.dataset.img;
+      }
+    }
+    row.addEventListener("mouseenter", activate);
+    row.addEventListener("click", activate);
+  });
+
+  /* Signature looks — centred card auto-advance over matching full-screen photo */
+  var looks = [
+    { img: "assets/img/purple.jpg", name: "PLUM VELVET", desc: "Deep plum gel, high-gloss finish" },
+    { img: "assets/img/polish-nude.jpg", name: "THE NUDE EDIT", desc: "Soft nude shades — 120+ colours to pick from" },
+    { img: "assets/img/red.jpg", name: "THE CLASSIC RED", desc: "Gloss red, shaped & finished by hand" }
+  ];
+  var li = 0, lookImg = document.getElementById("lookImg"), looksBg = document.getElementById("looksBg"),
+      lookName = document.getElementById("lookName"), lookDesc = document.getElementById("lookDesc"),
+      lookCurrent = document.getElementById("lookCurrent"), lookBusy = false;
+  setInterval(function () {
+    if (lookBusy || !lookImg) return;
+    li = (li + 1) % looks.length;
+    var l = looks[li];
+    if (window.gsap) {
+      lookBusy = true;
+      gsap.to(["#lookCard", "#looksBg"], {
+        opacity: 0, duration: 0.45, ease: "power2.in", onComplete: function () {
+          lookImg.src = l.img; looksBg.src = l.img; lookName.textContent = l.name; lookDesc.textContent = l.desc;
+          lookCurrent.textContent = "0" + (li + 1);
+          gsap.to(["#lookCard", "#looksBg"], { opacity: 1, duration: 0.7, ease: "expo.out", onComplete: function () { lookBusy = false; } });
+        }
+      });
+    }
+  }, 4600);
+
   if (!window.gsap || !window.ScrollTrigger) { document.documentElement.classList.add("no-anim"); return; }
   gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ ease: EASE });
+  gsap.defaults({ ease: "expo.out" });
 
-  /* Lenis smooth scroll (reference: Lenis + ScrollTrigger sync) */
+  /* Lenis smooth scroll */
   var lenis = null;
   if (window.Lenis) {
     lenis = new Lenis({ duration: 1.2, wheelMultiplier: 0.9, smoothWheel: true });
@@ -29,31 +97,22 @@
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
-  /* Anchor links through Lenis */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
       var id = a.getAttribute("href");
       if (id.length > 1 && document.querySelector(id)) {
         e.preventDefault();
-        if (lenis) lenis.scrollTo(id, { offset: -60 }); else document.querySelector(id).scrollIntoView({ behavior: "smooth" });
+        if (lenis) lenis.scrollTo(id, { offset: 0 }); else document.querySelector(id).scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
-  /* Header state */
-  var header = document.getElementById("header");
-  ScrollTrigger.create({
-    start: "top -80", end: 99999,
-    toggleClass: { targets: header, className: "scrolled" }
-  });
-
-  /* Hero intro + parallax fade of content */
+  /* Hero intro + media drift; video plays only in view */
   gsap.from(".hero-title", { y: 60, opacity: 0, duration: 1.2, delay: 0.5 });
   gsap.to(".hero-media", {
     scale: 1.12, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
   });
-  /* Pause hero video off-screen (scroll smoothness) */
   var heroVideo = document.getElementById("heroVideo");
   if (heroVideo) {
     heroVideo.muted = true;
@@ -63,19 +122,14 @@
     window.addEventListener("pointerdown", tryPlay, { once: true });
     ScrollTrigger.create({
       trigger: ".hero", start: "top bottom", end: "bottom top",
-      onToggle: function (self) { if (self.isActive) { heroVideo.play().catch(function () {}); } else { heroVideo.pause(); } }
+      onToggle: function (self) { if (self.isActive) tryPlay(); else heroVideo.pause(); }
     });
   }
 
-  /* Per-section fades (reference fade-down: opacity + translateY 10px, .42s family via GSAP 0.8) */
+  /* Section fades (reference fade-down) */
   gsap.utils.toArray(".fade-item").forEach(function (el) {
-    gsap.to(el, {
-      opacity: 1, y: 0, duration: 0.8,
-      scrollTrigger: { trigger: el, start: "top 88%" }
-    });
+    gsap.to(el, { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: el, start: "top 88%" } });
   });
-
-  /* Manifesto: words rise + inline images scale in */
   gsap.from(".manifesto-text", {
     y: 50, opacity: 0, duration: 1,
     scrollTrigger: { trigger: ".manifesto", start: "top 70%" }
@@ -87,8 +141,7 @@
 
   /* Facts count-up */
   gsap.utils.toArray(".count").forEach(function (el) {
-    var target = parseInt(el.dataset.count, 10);
-    var obj = { v: 0 };
+    var target = parseInt(el.dataset.count, 10), obj = { v: 0 };
     gsap.to(obj, {
       v: target, duration: 1.6, ease: "power2.out",
       scrollTrigger: { trigger: el, start: "top 85%" },
@@ -96,50 +149,33 @@
     });
   });
 
-  /* Looks parallax background */
-  gsap.to(".looks-bg-img", {
-    yPercent: 14, ease: "none",
-    scrollTrigger: { trigger: ".looks", start: "top bottom", end: "bottom top", scrub: true }
-  });
-  /* CTA parallax */
-  gsap.fromTo(".cta-bg", { yPercent: -8 }, {
-    yPercent: 8, ease: "none",
-    scrollTrigger: { trigger: ".cta", start: "top bottom", end: "bottom top", scrub: true }
+  /* About full-bleed photo parallax */
+  gsap.fromTo(".about-photo-img", { yPercent: -10 }, {
+    yPercent: 0, ease: "none",
+    scrollTrigger: { trigger: ".about-photo", start: "top bottom", end: "bottom top", scrub: true }
   });
 
-  /* Swipers */
+  /* Ritual slider — 4 visible + peek, progress bar, drag pill follows cursor */
   if (window.Swiper) {
-    new Swiper(".services-swiper", {
-      slidesPerView: 1.15, spaceBetween: 16, grabCursor: true,
-      navigation: { nextEl: ".s-next", prevEl: ".s-prev" },
-      breakpoints: { 650: { slidesPerView: 2.2, spaceBetween: 20 }, 968: { slidesPerView: 3.2, spaceBetween: 20 } }
-    });
-    var looksSwiper = new Swiper(".looks-swiper", {
-      slidesPerView: 1.05, spaceBetween: 16, grabCursor: true,
-      breakpoints: { 650: { slidesPerView: 1.6, spaceBetween: 20 }, 968: { slidesPerView: 2.4, spaceBetween: 20 } },
-      on: {
-        slideChange: function () {
-          document.getElementById("lookCurrent").textContent = "0" + (this.activeIndex + 1);
-        }
-      }
-    });
     var ritualLine = document.getElementById("ritualLine");
     new Swiper(".ritual-swiper", {
       slidesPerView: 1.15, spaceBetween: 16, grabCursor: true,
-      breakpoints: { 650: { slidesPerView: 2.2, spaceBetween: 20 }, 968: { slidesPerView: 3.4, spaceBetween: 20 } },
+      breakpoints: { 650: { slidesPerView: 2.4, spaceBetween: 20 }, 968: { slidesPerView: 4.2, spaceBetween: 20 } },
       on: {
         progress: function (s, progress) { if (ritualLine) ritualLine.style.width = (20 + progress * 80) + "%"; },
         slideChange: function () { if (ritualLine) ritualLine.style.width = ((this.activeIndex + 1) / 5 * 100) + "%"; }
       }
     });
-  }
-
-  /* Hide floating Book button while footer is on screen */
-  var waFloat = document.querySelector(".wa-float");
-  if (waFloat && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      waFloat.classList.toggle("footer-hide", entries[0].isIntersecting);
-    }, { threshold: 0.05 }).observe(document.querySelector(".footer"));
+    var swiperEl = document.getElementById("ritualSwiper"), dragPill = document.getElementById("dragPill");
+    if (swiperEl && dragPill && window.matchMedia("(hover:hover)").matches) {
+      swiperEl.addEventListener("mousemove", function (e) {
+        var r = swiperEl.getBoundingClientRect();
+        dragPill.style.left = (e.clientX - r.left) + "px";
+        dragPill.style.top = (e.clientY - r.top) + "px";
+        dragPill.style.opacity = "1";
+      });
+      swiperEl.addEventListener("mouseleave", function () { dragPill.style.opacity = "0"; });
+    }
   }
 
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });

@@ -6,35 +6,27 @@
 <title>Velvet + Mantra | Nail Studio & Beauty Salon — Madhapur, Hyderabad</title>
 <meta name="description" content="Velvet + Mantra Nail Studio & Beauty Salon, Ayyappa Society, Madhapur, Hyderabad. Bespoke nail extensions & art, gel polish, skin care & self care. 10% off your first visit. Bookings: +91 84999 83231">
 <link rel="stylesheet" href="assets/js/swiper.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 
-<!-- PRELOADER (reference: html.preloader-active gates scroll) -->
+<!-- PRELOADER (reference: dark navy, centred serif wordmark) -->
 <div class="preloader" id="preloader" aria-hidden="true">
-  <div class="preloader-word">Velvet <span>+</span> Mantra</div>
-  <div class="preloader-sub">NAIL STUDIO &amp; BEAUTY SALON</div>
+  <div class="preloader-word">Velvet + Mantra</div>
 </div>
 
-<!-- HEADER -->
+<!-- HEADER (reference: logo left, nav right, transparent, scrolls away) -->
 <header class="header" id="header">
   <div class="header-main">
-    <nav class="header-nav header-nav-left">
+    <a class="logo" href="#top" aria-label="Velvet + Mantra home">Velvet + Mantra</a>
+    <nav class="header-nav">
       <a href="#services">Services</a>
       <a href="#looks">Looks</a>
-    </nav>
-    <a class="logo" href="#top" aria-label="Velvet + Mantra home">
-      <span class="logo-name">Velvet + Mantra</span>
-      <span class="logo-sub">NAIL STUDIO · MADHAPUR</span>
-    </a>
-    <nav class="header-nav header-nav-right">
       <a href="#studio">Studio</a>
       <a href="#ritual">Ritual</a>
-      <a class="pill pill-book" href="https://wa.me/918499983231?text=Hi%20Velvet%20%2B%20Mantra%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book with us</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </div>
-  <div class="header-line"></div>
 </header>
 
 <!-- MOBILE MENU -->
@@ -45,73 +37,68 @@
   <a href="#studio">The Studio</a>
   <a href="#ritual">The Ritual</a>
   <a href="#visit">Visit Us</a>
-  <a class="pill" href="https://wa.me/918499983231" target="_blank" rel="noopener">Book on WhatsApp</a>
+  <a class="pill pill-white" href="https://wa.me/918499983231" target="_blank" rel="noopener">Book on WhatsApp</a>
   <p class="menu-phone">+91 84999 83231</p>
 </div>
 
 <main id="top">
 
-  <!-- 1 · HERO — fullscreen video (reference: fullscreenBg + first-main.mp4) -->
+  <!-- 1 · HERO (reference: fullscreen video, headline bottom-left, card slider bottom-right + white pill) -->
   <section class="hero">
     <video class="hero-media" autoplay muted loop playsinline preload="auto" src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg" id="heroVideo">
       <source src="assets/video/hero.mp4" type="video/mp4">
     </video>
     <div class="hero-shade"></div>
     <div class="hero-content">
-      <h1 class="hero-title reveal-lines">We help Hyderabad<br>find <em>beautiful</em></h1>
+      <h1 class="hero-title">We help<br>Hyderabad find<br><em>beautiful</em></h1>
       <p class="hero-sub fade-item">Since November 2026, bespoke extensions, nail art &amp; beauty at Ayyappa Society, Madhapur.</p>
     </div>
-    <div class="hero-cards">
-      <a class="hero-card fade-item" href="https://wa.me/918499983231?text=Hi%20Velvet%20%2B%20Mantra%2C%20I%27d%20like%20to%20book%20my%20first%20appointment%20(10%25%20off)" target="_blank" rel="noopener">
-        <img src="assets/img/purple.jpg" alt="Gel polish manicure in progress">
-        <span class="hero-card-text"><small>First visit</small><strong>10% off your first appointment</strong></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="hero-card fade-item" href="#services">
-        <img src="assets/img/mani-6.jpg" alt="Finished manicure">
-        <span class="hero-card-text"><small>The studio</small><strong>Nails · Skin Care · Self Care · Beauty</strong></span>
-        <span class="arrow">→</span>
-      </a>
+    <div class="hero-side fade-item">
+      <div class="hero-card" id="heroCard">
+        <span class="hero-card-arrow">↗</span>
+        <p class="hero-card-label" id="heroCardLabel">First visit</p>
+        <h3 class="hero-card-title" id="heroCardTitle">10% off your first appointment</h3>
+        <img class="hero-card-img" id="heroCardImg" src="assets/img/purple.jpg" alt="At the studio">
+      </div>
+      <a class="hero-book" href="https://wa.me/918499983231?text=Hi%20Velvet%20%2B%20Mantra%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book now</a>
     </div>
   </section>
 
-  <!-- 2 · MANIFESTO — text with inline images (reference: textWithImages) -->
+  <!-- 2 · MANIFESTO (reference: topic label + text with inline rectangular images) -->
   <section class="manifesto">
     <div class="manifesto-block">
+      <p class="topic fade-item">What we do</p>
       <p class="manifesto-text">
         From <span class="inline-img"><img src="assets/img/polish-nude.jpg" alt="Nude nail polish in hand"></span> <em>bespoke extensions</em>
         to <span class="inline-img"><img src="assets/img/red.jpg" alt="Red manicure"></span> <em>bridal art</em>,
         we create the <span class="inline-img"><img src="assets/img/gel-hand.jpg" alt="Gel manicure"></span> <em>nails</em>
         where Madhapur comes to feel beautiful
       </p>
-      <p class="manifesto-note fade-item">Velvet · Ritual · Nails — the art of being beautiful, practised every day at our Madhapur studio.</p>
     </div>
   </section>
 
-  <!-- 3 · SERVICES SLIDER (reference: neighbourhoods slider) -->
-  <section class="slider-section" id="services">
-    <div class="section-head">
+  <!-- 3 · SERVICES (reference neighbourhoods: list left, one large photo right) -->
+  <section class="services" id="services">
+    <div class="services-info">
       <h2 class="section-title reveal-lines">Explore our <em>services</em></h2>
-      <p class="section-copy fade-item">From a quick gel polish to a full self-care ritual, see everything waiting for you at the studio.</p>
-      <a class="text-link fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Book a service →</a>
+      <ul class="services-list">
+        <li class="service-row active" data-img="assets/img/mani-3.jpg"><span>Extensions</span><span class="row-arrow">→</span></li>
+        <li class="service-row" data-img="assets/img/purple.jpg"><span>Gel Polish</span><span class="row-arrow">→</span></li>
+        <li class="service-row" data-img="assets/img/polish-bottles.jpg"><span>Nail Art</span><span class="row-arrow">→</span></li>
+        <li class="service-row" data-img="assets/img/pedi-1.jpg"><span>Manicure &amp; Pedicure</span><span class="row-arrow">→</span></li>
+        <li class="service-row" data-img="assets/img/mani-1.jpg"><span>Skin &amp; Self Care</span><span class="row-arrow">→</span></li>
+      </ul>
+      <p class="services-desc fade-item">From a quick gel polish to a full self-care ritual — everything happens under one calm roof in Madhapur.</p>
+      <a class="pill pill-outline-dark fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Book a service</a>
     </div>
-    <div class="swiper services-swiper fade-item">
-      <div class="swiper-wrapper">
-        <article class="swiper-slide service-card"><img src="assets/img/mani-3.jpg" alt="Nail extensions being shaped"><div class="service-meta"><h3>Extensions</h3><p>Bespoke extensions, shaped to you</p></div></article>
-        <article class="swiper-slide service-card"><img src="assets/img/purple.jpg" alt="Purple gel polish application"><div class="service-meta"><h3>Gel Polish</h3><p>Gloss that lasts, cured to perfection</p></div></article>
-        <article class="swiper-slide service-card"><img src="assets/img/polish-bottles.jpg" alt="Nail polish bottles"><div class="service-meta"><h3>Nail Art</h3><p>Hand-painted art &amp; detail work</p></div></article>
-        <article class="swiper-slide service-card"><img src="assets/img/pedi-1.jpg" alt="Pedicure treatment"><div class="service-meta"><h3>Manicure &amp; Pedicure</h3><p>Care for hands &amp; feet, start to finish</p></div></article>
-        <article class="swiper-slide service-card"><img src="assets/img/mani-1.jpg" alt="Skin and self care at the studio"><div class="service-meta"><h3>Skin &amp; Self Care</h3><p>Skin care &amp; quiet time for yourself</p></div></article>
-      </div>
-      <div class="slider-nav"><button class="s-prev" aria-label="Previous services">←</button><button class="s-next" aria-label="Next services">→</button></div>
-    </div>
+    <div class="services-photo fade-item"><img id="servicePhoto" src="assets/img/mani-3.jpg" alt="Selected service"></div>
   </section>
 
-  <!-- 4 · FACTS GRID (reference: factsGridSection) -->
+  <!-- 4 · FACTS (reference: dark blue, centred heading, divider grid) -->
   <section class="facts">
-    <div class="section-head">
-      <p class="eyebrow fade-item">Key figures</p>
-      <h2 class="section-title reveal-lines">Where numbers reflect colour, craft &amp; <em>care</em></h2>
+    <div class="facts-head">
+      <p class="topic light fade-item">Key figures</p>
+      <h2 class="facts-title reveal-lines">Where numbers reflect colour, craft &amp; care</h2>
     </div>
     <div class="facts-list">
       <div class="facts-item fade-item"><span class="fact-num"><span class="count" data-count="120">0</span>+</span><span class="fact-label">Gel colours on our SHILLS Professional chart</span></div>
@@ -123,105 +110,107 @@
     </div>
   </section>
 
-  <!-- 5 · SIGNATURE LOOKS (reference: featured properties + parallax) -->
+  <!-- 5 · SIGNATURE LOOKS (reference featured: full-screen photo + centred white card slider) -->
   <section class="looks" id="looks">
-    <div class="looks-bg"><img class="looks-bg-img" src="assets/img/interior.jpg" alt="Inside a nail studio"></div>
-    <div class="section-head light">
-      <h2 class="section-title reveal-lines">Signature <em>looks</em></h2>
-    </div>
-    <div class="swiper looks-swiper fade-item">
-      <div class="swiper-wrapper">
-        <article class="swiper-slide look-card"><img src="assets/img/purple.jpg" alt="Plum gel nails"><div class="look-meta"><span class="look-count">01</span><h3>Plum Velvet</h3><p>Deep plum gel, high-gloss finish</p></div></article>
-        <article class="swiper-slide look-card"><img src="assets/img/polish-nude.jpg" alt="Nude nails with gold floral art"><div class="look-meta"><span class="look-count">02</span><h3>The Nude Edit</h3><p>Soft nude shades — 120+ colours to pick from</p></div></article>
-        <article class="swiper-slide look-card"><img src="assets/img/red.jpg" alt="Classic red manicure"><div class="look-meta"><span class="look-count">03</span><h3>The Classic Red</h3><p>Gloss red, shaped &amp; finished by hand</p></div></article>
-      </div>
-      <div class="looks-counter"><span id="lookCurrent">01</span><span class="looks-total">/ 03</span></div>
+    <img class="looks-bg" id="looksBg" src="assets/img/purple.jpg" alt="">
+    <div class="looks-shade"></div>
+    <div class="look-card" id="lookCard">
+      <h2 class="look-card-title">Signature <em>looks</em></h2>
+      <img class="look-card-img" id="lookImg" src="assets/img/purple.jpg" alt="Signature look">
+      <h3 class="look-name" id="lookName">PLUM VELVET</h3>
+      <p class="look-desc" id="lookDesc">Deep plum gel, high-gloss finish</p>
+      <p class="look-counter"><span id="lookCurrent">01</span> / 03</p>
     </div>
   </section>
 
-  <!-- 6 · ABOUT (reference: aboutSection) -->
+  <!-- 6 · ABOUT (reference: centred text block + full-bleed photo below) -->
   <section class="about" id="studio">
-    <div class="about-grid">
-      <div class="about-text">
-        <p class="eyebrow fade-item">About us</p>
-        <h2 class="about-title reveal-lines">We don’t just do nails – we practise the art of being <em>beautiful</em></h2>
-        <p class="about-copy fade-item">Velvet + Mantra opened on 20 November 2026 in Ayyappa Society, Madhapur. Inside: teal velvet sofas, green leaf walls, soft floral light — a calm room built for taking time for yourself.</p>
-        <a class="text-link fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Visit the studio →</a>
-      </div>
-      <div class="about-media fade-item"><img src="assets/img/interior.jpg" alt="Manicure stations inside the studio"></div>
+    <div class="about-text">
+      <p class="topic fade-item">About us</p>
+      <h2 class="about-title reveal-lines">We don’t just do nails – we practise the art of being <em>beautiful</em></h2>
+      <p class="about-copy fade-item">Velvet + Mantra opened on 20 November 2026 in Ayyappa Society, Madhapur. Inside: teal velvet sofas, green leaf walls, soft floral light — a calm room built for taking time for yourself.</p>
+      <a class="pill pill-navy fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Visit the studio</a>
     </div>
+    <div class="about-photo"><img class="about-photo-img" src="assets/img/interior.jpg" alt="Inside the studio"></div>
   </section>
 
-  <!-- 7 · THE RITUAL — draggable slider (reference: capabilities) -->
+  <!-- 7 · THE RITUAL (reference capabilities: name-only cards, progress top-right, drag pill) -->
   <section class="ritual" id="ritual">
-    <div class="section-head">
-      <h2 class="section-title reveal-lines">The <em>ritual</em></h2>
-      <p class="section-copy fade-item">A full-service, hands-on appointment — drag through how every visit moves.</p>
+    <div class="ritual-head">
+      <div>
+        <h2 class="section-title reveal-lines">The <em>ritual</em></h2>
+        <p class="section-copy fade-item">A full-service, hands-on appointment — every visit moves the same careful way.</p>
+      </div>
       <div class="ritual-progress"><div class="ritual-progress-line" id="ritualLine"></div></div>
     </div>
-    <div class="swiper ritual-swiper fade-item">
+    <div class="swiper ritual-swiper fade-item" id="ritualSwiper">
       <div class="swiper-wrapper">
-        <article class="swiper-slide ritual-card"><img src="assets/img/mani-5.jpg" alt="Nail shaping and filing"><h3>01 · Shape</h3><p>Filing &amp; shaping your natural nail first</p></article>
-        <article class="swiper-slide ritual-card"><img src="assets/img/gloves.jpg" alt="Extension application"><h3>02 · Build</h3><p>Bespoke extensions, built nail by nail</p></article>
-        <article class="swiper-slide ritual-card"><img src="assets/img/polish-purple.jpg" alt="Colour application"><h3>03 · Colour</h3><p>Your shade from 120+ gel colours</p></article>
-        <article class="swiper-slide ritual-card"><img src="assets/img/mani-4.jpg" alt="Nail art detailing"><h3>04 · Art</h3><p>Hand-painted detail, florals &amp; gold</p></article>
-        <article class="swiper-slide ritual-card"><img src="assets/img/mani-2.jpg" alt="Final cured manicure"><h3>05 · Cure &amp; Care</h3><p>UV-cured gloss, cuticle care to finish</p></article>
+        <article class="swiper-slide ritual-card"><img src="assets/img/mani-5.jpg" alt="Nail shaping and filing"><h3>Shape</h3></article>
+        <article class="swiper-slide ritual-card"><img src="assets/img/gloves.jpg" alt="Extension application"><h3>Build</h3></article>
+        <article class="swiper-slide ritual-card"><img src="assets/img/polish-purple.jpg" alt="Colour application"><h3>Colour</h3></article>
+        <article class="swiper-slide ritual-card"><img src="assets/img/mani-4.jpg" alt="Nail art detailing"><h3>Art</h3></article>
+        <article class="swiper-slide ritual-card"><img src="assets/img/mani-2.jpg" alt="Final cured manicure"><h3>Cure &amp; Care</h3></article>
       </div>
+      <div class="drag-pill" id="dragPill">Drag</div>
     </div>
   </section>
 
-  <!-- 8 · FROM THE STUDIO (reference: latest news — no press exists, studio journal instead) -->
+  <!-- 8 · FROM THE STUDIO (reference news: horizontal rows, pill right, dividers) -->
   <section class="journal">
-    <div class="section-head">
+    <div class="journal-head">
       <h2 class="section-title reveal-lines">From the <em>studio</em></h2>
-      <a class="text-link fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Follow our opening offers →</a>
+      <a class="pill pill-outline-dark fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Get the opening offer</a>
     </div>
-    <div class="journal-grid">
-      <article class="journal-card fade-item">
-        <img src="assets/img/interior.jpg" alt="The studio on opening day">
+    <article class="journal-row fade-item">
+      <img src="assets/img/interior.jpg" alt="The studio on opening day">
+      <div class="journal-text">
         <p class="journal-source">Grand opening</p>
         <h3>Velvet + Mantra opens its doors in Madhapur</h3>
-        <p>On 20 November 2026 we cut the ribbon at Ayyappa Society — teal sofas, leaf-green walls and our first clients in the chairs.</p>
-        <span class="journal-meta">20 Nov 2026</span>
-      </article>
-      <article class="journal-card fade-item">
-        <img src="assets/img/mani-6.jpg" alt="A finished manicure at the studio">
+        <p class="journal-excerpt">On 20 November 2026 we cut the ribbon at Ayyappa Society — teal sofas, leaf-green walls and our first clients in the chairs.</p>
+        <div class="journal-foot"><span>20 Nov 2026</span><span class="journal-arrow">↗</span></div>
+      </div>
+    </article>
+    <article class="journal-row fade-item">
+      <img src="assets/img/mani-6.jpg" alt="A finished manicure at the studio">
+      <div class="journal-text">
         <p class="journal-source">First visit offer</p>
         <h3>10% off your first appointment</h3>
-        <p>New to the studio? Your first appointment comes with 10% off — book on WhatsApp and tell us it’s your first visit.</p>
-        <span class="journal-meta">Limited opening offer</span>
-      </article>
-    </div>
+        <p class="journal-excerpt">New to the studio? Your first appointment comes with 10% off — book on WhatsApp and tell us it’s your first visit.</p>
+        <div class="journal-foot"><span>Limited opening offer</span><span class="journal-arrow">↗</span></div>
+      </div>
+    </article>
   </section>
 
-  <!-- 9 · CTA (reference: ctaSection, fullscreen photo) -->
+  <!-- 9 · CTA (reference: pale full-screen photo, black centred text, one navy pill) -->
   <section class="cta" id="visit">
-    <img class="cta-bg" src="assets/img/pedi-2.jpg" alt="Pedicure treatment at the studio">
-    <div class="cta-shade"></div>
+    <img class="cta-bg" src="assets/img/polish-nude.jpg" alt="Nude nail polish shades">
+    <div class="cta-wash"></div>
     <div class="cta-content">
-      <h2 class="cta-title reveal-lines">Let’s <em>talk</em> nails</h2>
+      <h2 class="cta-title reveal-lines">Let’s <em>talk</em><br>nails</h2>
       <p class="fade-item">Whether it’s your first set of extensions or your regular ritual, the chair is waiting. Ayyappa Society, Madhapur, Hyderabad.</p>
-      <a class="pill pill-light fade-item" href="https://wa.me/918499983231?text=Hi%20Velvet%20%2B%20Mantra%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a>
-      <a class="cta-call fade-item" href="tel:+918499983231">or call +91 84999 83231</a>
+      <a class="pill pill-navy fade-item" href="https://wa.me/918499983231?text=Hi%20Velvet%20%2B%20Mantra%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a>
     </div>
   </section>
 
 </main>
 
-<!-- FOOTER (reference: dark-blue footer, 16-col grid) -->
+<!-- FOOTER (reference: dark blue, left brand col + link cols, social row, giant cropped wordmark) -->
 <footer class="footer">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <span class="logo-name">Velvet + Mantra</span>
-      <span class="logo-sub">NAIL STUDIO &amp; BEAUTY SALON</span>
-    </div>
-    <div class="footer-contact">
-      <p>Ayyappa Society, Madhapur,<br>Hyderabad</p>
-      <a href="tel:+918499983231">+91 84999 83231</a>
-    </div>
-  </div>
   <div class="footer-main">
-    <div class="footer-col footer-company">
+    <div class="footer-brand">
+      <span class="footer-logo">Velvet + Mantra</span>
+      <p>Ayyappa Society, Madhapur,<br>Hyderabad</p>
+      <a class="footer-phone" href="tel:+918499983231">+91 84999 83231</a>
+      <div class="footer-pills">
+        <a class="pill pill-white" href="https://wa.me/918499983231" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="pill pill-outline-light" href="tel:+918499983231">Call the studio</a>
+      </div>
+      <h4>Studio</h4>
+      <a href="#visit">First visit — 10% off</a>
+      <a href="#studio">Opened 20 Nov 2026</a>
+      <a href="#services">All services</a>
+    </div>
+    <div class="footer-col">
       <h4>Studio</h4>
       <a href="#studio">About</a>
       <a href="#ritual">The Ritual</a>
@@ -240,27 +229,33 @@
       <h4>Book</h4>
       <a href="https://wa.me/918499983231" target="_blank" rel="noopener">WhatsApp</a>
       <a href="tel:+918499983231">Call the studio</a>
-      <a href="#visit">First visit — 10% off</a>
+      <a href="#visit">First visit offer</a>
     </div>
     <div class="footer-col">
       <h4>Visit</h4>
-      <p>Ayyappa Society</p>
-      <p>Madhapur, Hyderabad</p>
-      <p>Opened 20 Nov 2026</p>
+      <a href="#visit">Ayyappa Society</a>
+      <a href="#visit">Madhapur</a>
+      <a href="#visit">Hyderabad</a>
     </div>
   </div>
-  <div class="footer-bottom">
+  <div class="footer-row">
+    <div class="footer-social">
+      <a href="https://wa.me/918499983231" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      <a href="tel:+918499983231" aria-label="Call">☎</a>
+    </div>
     <span>© 2026 Velvet + Mantra Nail Studio</span>
-    <span>The Art of Being Beautiful</span>
   </div>
+  <div class="footer-row">
+    <span>The Art of Being Beautiful</span>
+    <span>Ayyappa Society, Madhapur, Hyderabad</span>
+  </div>
+  <div class="footer-giant" aria-hidden="true">Velvet + Mantra</div>
 </footer>
-
-<a class="wa-float" href="https://wa.me/918499983231?text=Hi%20Velvet%20%2B%20Mantra%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener" aria-label="Book on WhatsApp">Book</a>
 
 <script src="assets/js/gsap.min.js"></script>
 <script src="assets/js/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/swiper.min.js"></script>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
