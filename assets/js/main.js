@@ -56,6 +56,11 @@
   /* Pause hero video off-screen (scroll smoothness) */
   var heroVideo = document.getElementById("heroVideo");
   if (heroVideo) {
+    heroVideo.muted = true;
+    var tryPlay = function () { heroVideo.play().catch(function () {}); };
+    tryPlay();
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) tryPlay(); });
+    window.addEventListener("pointerdown", tryPlay, { once: true });
     ScrollTrigger.create({
       trigger: ".hero", start: "top bottom", end: "bottom top",
       onToggle: function (self) { if (self.isActive) { heroVideo.play().catch(function () {}); } else { heroVideo.pause(); } }
