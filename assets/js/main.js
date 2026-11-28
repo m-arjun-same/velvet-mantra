@@ -134,5 +134,13 @@
     });
   }
 
+  /* Hide floating Book button while footer is on screen */
+  var waFloat = document.querySelector(".wa-float");
+  if (waFloat && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      waFloat.classList.toggle("footer-hide", entries[0].isIntersecting);
+    }, { threshold: 0.05 }).observe(document.querySelector(".footer"));
+  }
+
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();

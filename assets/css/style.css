@@ -214,3 +214,9 @@ h1,h2,h3,h4,p,span{transition:color var(--transition-default)}
 @media (prefers-reduced-motion:reduce){
   .fade-item{opacity:1;transform:none}
 }
+
+/* QA fixes v3 — end of sheet so they win */
+.header .header-nav a.pill-book{padding:1.2rem 2.8rem !important}
+.footer-bottom{padding-right:17rem}
+.wa-float.footer-hide{opacity:0;pointer-events:none;transform:translateY(8px)}
+.wa-float{transition:opacity var(--transition-fast),transform var(--transition-fast)}
