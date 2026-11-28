@@ -218,13 +218,16 @@
 
   /* Theme flip — reference data-themeTrigger="blue": whole page bg turns dark blue
      while the facts section passes (start "top 25%", end "bottom top") */
-  ScrollTrigger.create({
-    trigger: ".facts", start: "top 25%", end: "bottom top",
-    onEnter: function () { document.body.classList.add("theme-blue"); },
-    onEnterBack: function () { document.body.classList.add("theme-blue"); },
-    onLeave: function () { document.body.classList.remove("theme-blue"); },
-    onLeaveBack: function () { document.body.classList.remove("theme-blue"); }
-  });
+  (function () {
+    var factsEl = document.querySelector(".facts");
+    function themeCheck() {
+      var r = factsEl.getBoundingClientRect();
+      document.body.classList.toggle("theme-blue", r.top < window.innerHeight * 0.25 && r.bottom > 0);
+    }
+    if (lenis) lenis.on("scroll", themeCheck);
+    window.addEventListener("scroll", themeCheck, { passive: true });
+    themeCheck();
+  })();
   /* Facts: staggered item reveal + count-up */
   gsap.from(".facts-item", {
     y: 44, opacity: 0, duration: 0.9, stagger: 0.08, ease: myEase,
