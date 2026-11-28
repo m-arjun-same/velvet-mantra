@@ -192,9 +192,14 @@ em{font-family:var(--font-italic);font-style:italic;font-weight:500}
   .header-nav{display:none}
   .burger{display:block;margin-left:auto}
   .hero{flex-direction:column;justify-content:flex-end;align-items:stretch}
-  .hero-content{padding-bottom:2.4rem}
-  .hero-title{font-size:max(34px,4.6rem)}
-  .hero-side{width:auto;margin:0 var(--spacer) 3rem}
+  .hero-content{padding-bottom:1.8rem}
+  .hero-title{font-size:max(30px,3.4rem);line-height:1.06}
+  .hero-sub{margin-top:1.2rem;font-size:1.4rem}
+  .hero-side{width:auto;margin:0 var(--spacer) 2.2rem;gap:1rem}
+  .hero-card{padding:1.5rem}
+  .hero-card-title{font-size:1.7rem;margin-top:.5rem}
+  .hero-card-img{height:10rem;margin-top:1.2rem}
+  .hero-book{padding:1.2rem 2rem}
   .manifesto{padding:10rem var(--spacer)}
   .manifesto-text{font-size:max(24px,3.2rem)}
   .inline-img{width:4.2rem;height:2.9rem}
