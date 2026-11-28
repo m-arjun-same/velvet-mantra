@@ -155,8 +155,8 @@
     scale: 1.12, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
   });
-  gsap.to(".hero-shade", {
-    opacity: 0.4, ease: "none",
+  gsap.to(".hero-dark", {
+    opacity: 0.55, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
   });
   gsap.to(".hero-content", {
@@ -220,7 +220,10 @@
      while the facts section passes (start "top 25%", end "bottom top") */
   ScrollTrigger.create({
     trigger: ".facts", start: "top 25%", end: "bottom top",
-    onToggle: function (self) { document.body.classList.toggle("theme-blue", self.isActive); }
+    onEnter: function () { document.body.classList.add("theme-blue"); },
+    onEnterBack: function () { document.body.classList.add("theme-blue"); },
+    onLeave: function () { document.body.classList.remove("theme-blue"); },
+    onLeaveBack: function () { document.body.classList.remove("theme-blue"); }
   });
   /* Facts: staggered item reveal + count-up */
   gsap.from(".facts-item", {
@@ -285,6 +288,18 @@
   }
 
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  var sweepN = 0;
+  var sweep = setInterval(function () {
+    sweepN++;
+    document.querySelectorAll(".fade-item").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0 && parseFloat(getComputedStyle(el).opacity) < 0.05) {
+        gsap.to(el, { opacity: 1, y: 0, duration: 0.5, ease: myEase, overwrite: "auto" });
+      }
+    });
+    if (sweepN > 8) clearInterval(sweep);
+  }, 1400);
   setTimeout(function () {
     document.querySelectorAll(".line-inner").forEach(function (el) {
       var r = el.getBoundingClientRect();
