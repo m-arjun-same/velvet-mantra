@@ -6,7 +6,7 @@
 <title>Velvet + Mantra | Nail Studio & Beauty Salon — Madhapur, Hyderabad</title>
 <meta name="description" content="Velvet + Mantra Nail Studio & Beauty Salon, Ayyappa Society, Madhapur, Hyderabad. Bespoke nail extensions & art, gel polish, skin care & self care. 10% off your first visit. Bookings: +91 84999 83231">
 <link rel="stylesheet" href="assets/js/swiper.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
 
@@ -91,7 +91,7 @@
       <p class="services-desc fade-item">From a quick gel polish to a full self-care ritual — everything happens under one calm roof in Madhapur.</p>
       <a class="pill pill-outline-dark fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Book a service</a>
     </div>
-    <div class="services-photo fade-item"><img id="servicePhoto" src="assets/img/mani-3.jpg" alt="Selected service"></div>
+    <div class="services-photo fade-item" data-animation="image-scale" data-cursor="View"><img id="servicePhoto" src="assets/img/mani-3.jpg" alt="Selected service"></div>
   </section>
 
   <!-- 4 · FACTS (reference: dark blue, centred heading, divider grid) -->
@@ -114,7 +114,7 @@
   <section class="looks" id="looks">
     <img class="looks-bg" id="looksBg" src="assets/img/purple.jpg" alt="">
     <div class="looks-shade"></div>
-    <div class="look-card" id="lookCard">
+    <div class="look-card" id="lookCard" data-cursor="Explore more">
       <h2 class="look-card-title">Signature <em>looks</em></h2>
       <div class="look-img-wrap">
         <img class="look-card-img" id="lookImg" src="assets/img/purple.jpg" alt="Signature look">
@@ -146,7 +146,7 @@
       </div>
       <div class="ritual-progress"><div class="ritual-progress-line" id="ritualLine"></div></div>
     </div>
-    <div class="swiper ritual-swiper fade-item" id="ritualSwiper">
+    <div class="swiper ritual-swiper fade-item" id="ritualSwiper" data-cursor="Drag">
       <div class="swiper-wrapper">
         <article class="swiper-slide ritual-card"><img src="assets/img/mani-5.jpg" alt="Nail shaping and filing"><h3>Shape</h3></article>
         <article class="swiper-slide ritual-card"><img src="assets/img/gloves.jpg" alt="Extension application"><h3>Build</h3></article>
@@ -164,7 +164,7 @@
       <h2 class="section-title reveal-lines">From the <em>studio</em></h2>
       <a class="pill pill-outline-dark fade-item" href="https://wa.me/918499983231" target="_blank" rel="noopener">Get the opening offer</a>
     </div>
-    <article class="journal-row fade-item">
+    <article class="journal-row fade-item" data-animation="image-scale" data-cursor="Read">
       <img src="assets/img/interior.jpg" alt="The studio on opening day">
       <div class="journal-text">
         <p class="journal-source">Grand opening</p>
@@ -173,7 +173,7 @@
         <div class="journal-foot"><span>20 Nov 2026</span><span class="journal-arrow">↗</span></div>
       </div>
     </article>
-    <article class="journal-row fade-item">
+    <article class="journal-row fade-item" data-animation="image-scale" data-cursor="Read">
       <img src="assets/img/mani-6.jpg" alt="A finished manicure at the studio">
       <div class="journal-text">
         <p class="journal-source">First visit offer</p>
@@ -255,10 +255,11 @@
   <div class="footer-giant" aria-hidden="true">Velvet + Mantra</div>
 </footer>
 
+<div class="custom-cursor" id="customCursor"><span id="customCursorText">Explore more</span></div>
 <script src="assets/js/gsap.min.js"></script>
 <script src="assets/js/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/swiper.min.js"></script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

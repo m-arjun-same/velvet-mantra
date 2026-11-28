@@ -1,13 +1,32 @@
-/* Velvet + Mantra — Lenis + GSAP/ScrollTrigger + Swiper, Stellar motion values */
+/* Velvet + Mantra — motion system traced from the reference bundle:
+   CustomEase "myEase" cubic-bezier(0.28,0.11,0.32,1) · SplitText-style line-mask reveals
+   (lines yPercent 120, .8s, stagger .1) · Lenis wheelMultiplier .6 · theme flip to blue
+   over the facts section (body bg 1.32s) · custom cursor pill · image-scale hovers. */
 (function () {
-  /* Loader failsafe */
+  /* cubic-bezier solver — the reference's myEase as a GSAP function ease */
+  function cubicBezier(x1, y1, x2, y2) {
+    function s(t, a, b) { var u = 1 - t; return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t; }
+    function d(t, a, b) { var u = 1 - t; return 3 * u * u * a + 6 * u * t * (b - a) + 3 * t * t * (1 - b); }
+    return function (x) {
+      var t = x;
+      for (var i = 0; i < 5; i++) { var e = s(t, x1, x2) - x; if (Math.abs(e) < 1e-4) break; t -= e / d(t, x1, x2); }
+      return s(t, y1, y2);
+    };
+  }
+  var myEase = cubicBezier(0.28, 0.11, 0.32, 1);
+
+  /* Preloader: slides up like the reference panels */
   function exitLoader() {
     var p = document.getElementById("preloader");
-    if (p) p.classList.add("done");
-    document.documentElement.classList.remove("preloader-active");
+    if (p && !p.classList.contains("done")) {
+      p.classList.add("done");
+      document.documentElement.classList.remove("preloader-active");
+      setTimeout(function () { p.style.display = "none"; }, 1000);
+      heroIntro();
+    }
   }
-  setTimeout(exitLoader, 1600);
-  window.addEventListener("load", function () { setTimeout(exitLoader, 350); });
+  setTimeout(exitLoader, 1500);
+  window.addEventListener("load", function () { setTimeout(exitLoader, 300); });
 
   /* Mobile menu */
   var menu = document.getElementById("menu");
@@ -15,7 +34,7 @@
   document.getElementById("menuClose").addEventListener("click", function () { menu.classList.remove("open"); });
   menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { menu.classList.remove("open"); }); });
 
-  /* Hero card slider — auto-rotates (reference card-slider) */
+  /* Hero card slider (reference card-slider, auto-rotate) */
   var heroCards = [
     { label: "First visit", title: "10% off your first appointment", img: "assets/img/purple.jpg" },
     { label: "The ritual", title: "The way we work defines every set", img: "assets/img/mani-5.jpg" },
@@ -33,13 +52,13 @@
       gsap.to("#heroCard", {
         opacity: 0, y: 8, duration: 0.35, ease: "power2.in", onComplete: function () {
           hcEls.label.textContent = c.label; hcEls.title.textContent = c.title; hcEls.img.src = c.img;
-          gsap.to("#heroCard", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" });
+          gsap.to("#heroCard", { opacity: 1, y: 0, duration: 0.5, ease: myEase });
         }
       });
     } else { hcEls.label.textContent = c.label; hcEls.title.textContent = c.title; hcEls.img.src = c.img; }
   }, 4200);
 
-  /* Services list — hover/click swaps the large photo (reference neighbourhoods) */
+  /* Services list — hover/click swaps the large photo */
   var servicePhoto = document.getElementById("servicePhoto");
   document.querySelectorAll(".service-row").forEach(function (row) {
     function activate() {
@@ -48,9 +67,9 @@
       if (servicePhoto.getAttribute("src") !== row.dataset.img) {
         if (window.gsap) {
           gsap.to(servicePhoto, {
-            opacity: 0.25, duration: 0.25, onComplete: function () {
+            opacity: 0.25, duration: 0.25, ease: myEase, onComplete: function () {
               servicePhoto.src = row.dataset.img;
-              gsap.to(servicePhoto, { opacity: 1, duration: 0.5 });
+              gsap.to(servicePhoto, { opacity: 1, duration: 0.5, ease: myEase });
             }
           });
         } else servicePhoto.src = row.dataset.img;
@@ -79,7 +98,7 @@
         opacity: 0, duration: 0.45, ease: "power2.in", onComplete: function () {
           lookImg.src = l.img; looksBg.src = l.img; lookName.textContent = l.name; lookDesc.textContent = l.desc;
           lookCurrent.textContent = "0" + (li + 1);
-          gsap.to(["#lookCard", "#looksBg"], { opacity: 1, duration: 0.7, ease: "expo.out", onComplete: function () { lookBusy = false; } });
+          gsap.to(["#lookCard", "#looksBg"], { opacity: 1, duration: 0.7, ease: myEase, onComplete: function () { lookBusy = false; } });
         }
       });
     }
@@ -87,12 +106,12 @@
 
   if (!window.gsap || !window.ScrollTrigger) { document.documentElement.classList.add("no-anim"); return; }
   gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ ease: "expo.out" });
+  gsap.defaults({ ease: myEase });
 
-  /* Lenis smooth scroll */
+  /* Lenis (reference: wheelMultiplier .6) */
   var lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ duration: 1.2, wheelMultiplier: 0.9, smoothWheel: true });
+    lenis = new Lenis({ duration: 1.2, wheelMultiplier: 0.6, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -107,10 +126,41 @@
     });
   });
 
-  /* Hero intro + media drift; video plays only in view */
-  gsap.from(".hero-title", { y: 60, opacity: 0, duration: 1.2, delay: 0.5 });
+  /* Line-mask reveals — SplitText pattern: lines from yPercent 120, .8s, stagger .1
+     Lines are the element's <br>-separated parts / child blocks. */
+  function splitLines(el) {
+    var parts = el.innerHTML.split(/<br\s*\/?>/i);
+    if (parts.length < 2) return null;
+    el.innerHTML = parts.map(function (p) {
+      return '<span class="line-mask"><span class="line-inner">' + p + "</span></span>";
+    }).join("");
+    return el.querySelectorAll(".line-inner");
+  }
+  var heroLines = splitLines(document.querySelector(".hero-title"));
+  function heroIntro() {
+    if (heroLines) gsap.fromTo(heroLines, { yPercent: 120 }, { yPercent: 0, duration: 0.8, stagger: 0.1, ease: myEase, delay: 0.2 });
+    gsap.fromTo(".hero-side", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: myEase, delay: 0.45 });
+  }
+  document.querySelectorAll(".reveal-lines").forEach(function (el) {
+    var lines = splitLines(el);
+    if (!lines) { gsap.from(el, { y: 40, opacity: 0, duration: 0.9, scrollTrigger: { trigger: el, start: "top 86%" } }); return; }
+    gsap.fromTo(lines, { yPercent: 120 }, {
+      yPercent: 0, duration: 0.8, stagger: 0.1, ease: myEase,
+      scrollTrigger: { trigger: el, start: "top 86%" }
+    });
+  });
+
+  /* Hero scroll: media scales, black overlay fades in (reference fullscreen-overlay), content drifts */
   gsap.to(".hero-media", {
     scale: 1.12, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+  });
+  gsap.to(".hero-shade", {
+    opacity: 0.4, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+  });
+  gsap.to(".hero-content", {
+    yPercent: -12, opacity: 0.25, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
   });
   var heroVideo = document.getElementById("heroVideo");
@@ -126,20 +176,35 @@
     });
   }
 
-  /* Section fades (reference fade-down) */
+  /* Fade-down reveals (reference: opacity 0 + translateY 10px, .42s family) */
   gsap.utils.toArray(".fade-item").forEach(function (el) {
-    gsap.to(el, { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: el, start: "top 88%" } });
+    gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: myEase, scrollTrigger: { trigger: el, start: "top 88%" } });
   });
+  /* Manifesto: statement rises, inline images scale in */
   gsap.from(".manifesto-text", {
-    y: 50, opacity: 0, duration: 1,
+    y: 50, opacity: 0, duration: 1, ease: myEase,
     scrollTrigger: { trigger: ".manifesto", start: "top 70%" }
   });
   gsap.from(".inline-img", {
-    scale: 0.4, opacity: 0, duration: 0.8, stagger: 0.15,
+    scale: 0.4, opacity: 0, duration: 0.8, stagger: 0.15, ease: myEase,
     scrollTrigger: { trigger: ".manifesto", start: "top 60%" }
   });
+  /* Photos: gentle scale-settle on enter */
+  gsap.utils.toArray(".services-photo, .journal-row, .ritual-card").forEach(function (el) {
+    gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: myEase, scrollTrigger: { trigger: el, start: "top 90%" } });
+  });
 
-  /* Facts count-up */
+  /* Theme flip — reference data-themeTrigger="blue": whole page bg turns dark blue
+     while the facts section passes (start "top 25%", end "bottom top") */
+  ScrollTrigger.create({
+    trigger: ".facts", start: "top 25%", end: "bottom top",
+    onToggle: function (self) { document.body.classList.toggle("theme-blue", self.isActive); }
+  });
+  /* Facts: staggered item reveal + count-up */
+  gsap.from(".facts-item", {
+    y: 44, opacity: 0, duration: 0.9, stagger: 0.08, ease: myEase,
+    scrollTrigger: { trigger: ".facts-list", start: "top 82%" }
+  });
   gsap.utils.toArray(".count").forEach(function (el) {
     var target = parseInt(el.dataset.count, 10), obj = { v: 0 };
     gsap.to(obj, {
@@ -155,27 +220,37 @@
     scrollTrigger: { trigger: ".about-photo", start: "top bottom", end: "bottom top", scrub: true }
   });
 
-  /* Ritual slider — 4 visible + peek, progress bar, drag pill follows cursor */
+  /* Ritual slider */
   if (window.Swiper) {
     var ritualLine = document.getElementById("ritualLine");
     new Swiper(".ritual-swiper", {
-      slidesPerView: 1.15, spaceBetween: 16, grabCursor: true,
+      slidesPerView: 1.15, spaceBetween: 16, grabCursor: true, speed: 800,
       breakpoints: { 650: { slidesPerView: 2.4, spaceBetween: 20 }, 968: { slidesPerView: 4.2, spaceBetween: 20 } },
       on: {
         progress: function (s, progress) { if (ritualLine) ritualLine.style.width = (20 + progress * 80) + "%"; },
         slideChange: function () { if (ritualLine) ritualLine.style.width = ((this.activeIndex + 1) / 5 * 100) + "%"; }
       }
     });
-    var swiperEl = document.getElementById("ritualSwiper"), dragPill = document.getElementById("dragPill");
-    if (swiperEl && dragPill && window.matchMedia("(hover:hover)").matches) {
-      swiperEl.addEventListener("mousemove", function (e) {
-        var r = swiperEl.getBoundingClientRect();
-        dragPill.style.left = (e.clientX - r.left) + "px";
-        dragPill.style.top = (e.clientY - r.top) + "px";
-        dragPill.style.opacity = "1";
+  }
+
+  /* Custom cursor pill (reference custom-cursor: lerped follow, text per context) */
+  var cursor = document.getElementById("customCursor"), cursorText = document.getElementById("customCursorText");
+  if (cursor && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    var cx = gsap.quickTo(cursor, "x", { duration: 0.45, ease: myEase }),
+        cy = gsap.quickTo(cursor, "y", { duration: 0.45, ease: myEase });
+    window.addEventListener("mousemove", function (e) { cx(e.clientX); cy(e.clientY); });
+    document.querySelectorAll("[data-cursor]").forEach(function (el) {
+      el.addEventListener("mouseenter", function () {
+        cursorText.textContent = el.dataset.cursor;
+        gsap.to(cursor, { opacity: 1, scale: 1, duration: 0.35, ease: myEase });
       });
-      swiperEl.addEventListener("mouseleave", function () { dragPill.style.opacity = "0"; });
-    }
+      el.addEventListener("mouseleave", function () {
+        gsap.to(cursor, { opacity: 0, scale: 0.8, duration: 0.3, ease: myEase });
+      });
+    });
+    /* the old static drag pill is replaced by the cursor */
+    var dragPill = document.getElementById("dragPill");
+    if (dragPill) dragPill.style.display = "none";
   }
 
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });
